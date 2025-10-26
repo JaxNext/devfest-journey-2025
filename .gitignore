@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
+
+# Screenshots
+*.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (if you add Node.js later)
+node_modules/
+package-lock.json
+
+# Python (if you add Python later)
+__pycache__/
+*.pyc
+.venv/
+

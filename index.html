@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My DevFest Journey 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4285f4 0%, #ea4335 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #4285f4;
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            padding-top: 80px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section - Home Page */
+        .hero {
+            background: linear-gradient(135deg, #4285f4 0%, #ea4335 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.85;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 100px 5%;
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #4285f4 0%, #ea4335 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(66, 133, 244, 0.2);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 4px solid #4285f4;
+        }
+
+        .highlight-box h3 {
+            color: #4285f4;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #4285f4 0%, #ea4335 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(66, 133, 244, 0.4);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #4285f4 0%, #ea4335 100%);
+            padding: 80px 5%;
+            color: white;
+            margin: 50px 0;
+            border-radius: 20px;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .about-section {
+            background: #f8f9fa;
+            padding: 60px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .about-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #4285f4;
+        }
+
+        .about-section p {
+            line-height: 2;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, #4285f4 0%, #ea4335 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            /* Mobile Navigation */
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: white;
+                width: 100%;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s ease;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .nav-links a {
+                font-size: 1rem;
+                width: 100%;
+                display: block;
+                padding: 0.5rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            nav {
+                padding: 1rem 5%;
+            }
+
+            /* Page Container */
+            .page {
+                padding-top: 70px;
+            }
+
+            /* Hero Section */
+            .hero {
+                min-height: auto;
+                padding: 60px 20px 80px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero .description {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero-content > div {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            /* Content Sections */
+            .content-section {
+                padding: 40px 15px;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-header p {
+                font-size: 1rem;
+            }
+
+            /* Cards */
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .info-card {
+                padding: 25px 20px;
+            }
+
+            .info-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .info-card p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .info-icon {
+                font-size: 2.5rem;
+                margin-bottom: 0.75rem;
+            }
+
+            /* Two Column Layout */
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            /* Stats */
+            .stats {
+                padding: 50px 20px;
+                margin: 40px 0;
+                border-radius: 15px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+
+            .stat-item p {
+                font-size: 0.9rem;
+            }
+
+            /* Highlight Box */
+            .highlight-box {
+                padding: 20px;
+                margin: 20px 0;
+            }
+
+            .highlight-box h3 {
+                font-size: 1.2rem;
+            }
+
+            .highlight-box p {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+
+            /* About Section */
+            .about-section {
+                padding: 30px 20px;
+            }
+
+            .about-section h3 {
+                font-size: 1.5rem;
+            }
+
+            .about-section p {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+
+            /* Tech Stack Tags */
+            .tech-stack {
+                gap: 8px;
+                margin-top: 15px;
+            }
+
+            .tech-tag {
+                padding: 6px 15px;
+                font-size: 0.85rem;
+            }
+
+            /* Buttons */
+            .btn-primary {
+                padding: 15px 35px;
+                font-size: 1rem;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+
+            /* Make sure buttons are touch-friendly */
+            .btn-primary,
+            .btn-secondary {
+                min-height: 44px;
+                display: block;
+                width: 100%;
+            }
+        }
+
+        /* Extra small devices */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero .tagline {
+                font-size: 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .nav-container {
+                padding: 0.5rem 0;
+            }
+
+            nav {
+                padding: 0.75rem 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🚀 DevFest 2025</div>
+            <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-links" id="mobile-menu">
+                <li><a onclick="showPage('home'); closeMobileMenu();">Home</a></li>
+                <li><a onclick="showPage('gdg'); closeMobileMenu();">GDG & DevFest</a></li>
+                <li><a onclick="showPage('mcp'); closeMobileMenu();">Chrome DevTools MCP</a></li>
+                <li><a onclick="showPage('about'); closeMobileMenu();">About Me</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="page-home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>My DevFest Journey 2025</h1>
+                <p class="tagline">Chrome DevTools MCP Server Workshop</p>
+                <p class="description">
+                    Welcome to my personal DevFest experience! Explore my journey learning about Chrome DevTools 
+                    integration with Model Context Protocol, Google Developer Groups, and the incredible community at DevFest 2025.
+                </p>
+                <div>
+                    <a class="btn-primary" onclick="showPage('gdg')">Explore DevFest</a>
+                    <a class="btn-primary" onclick="showPage('about')" style="margin-left: 15px;">Learn About Me</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="content-section">
+            <div class="content-container">
+                <div class="content-grid">
+                    <div class="info-card">
+                        <div class="info-icon">🌍</div>
+                        <h3>Global Community</h3>
+                        <p>Connect with developers worldwide through Google Developer Groups and DevFest events celebrating innovation.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">⚙️</div>
+                        <h3>Powerful Tools</h3>
+                        <p>Learn about Chrome DevTools MCP Server and how to leverage browser automation for better development.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🎓</div>
+                        <h3>Continuous Learning</h3>
+                        <p>Join workshops, hands-on sessions, and expert talks to level up your development skills.</p>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <h3>800K+</h3>
+                            <p>Developers Globally</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>550+</h3>
+                            <p>DevFest Events</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>100+</h3>
+                            <p>Countries</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>AI</h3>
+                            <p>Powered Future</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GDG & DevFest Page -->
+    <div id="page-gdg" class="page">
+        <div class="content-section" style="padding-top: 120px;">
+            <div class="content-container">
+                <div class="section-header">
+                    <h2>Google Developer Groups & DevFest</h2>
+                    <p>Connecting developers through community-led events worldwide</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">👥</div>
+                    <h3>What are Google Developer Groups?</h3>
+                    <p>
+                        Google Developer Groups (GDGs) are local communities of developers who come together to learn, 
+                        share, and connect around Google technologies. These groups organize regular meetups, workshops, 
+                        and events to help developers build solutions and grow their skills.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        GDGs are not affiliated with Google but are developer-led groups passionate about technology and 
+                        helping others succeed in their development journey. They provide a platform for developers to 
+                        network, collaborate, and learn from each other.
+                    </p>
+                </div>
+
+                <div class="two-column">
+                    <div class="info-card">
+                        <div class="info-icon">🎉</div>
+                        <h3>About DevFest</h3>
+                        <p>
+                            DevFest is an annual, global, community-led tech conference organized by Google Developer Groups. 
+                            It's a celebration of developer community, innovation, and learning.
+                        </p>
+                        <p style="margin-top: 15px;">
+                            Each DevFest event is unique, organized by local GDG chapters and tailored to their communities' 
+                            interests. Events feature keynote presentations, technical talks, hands-on workshops, code labs, 
+                            and lots of networking opportunities.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🚀</div>
+                        <h3>Why Attend DevFest?</h3>
+                        <p>
+                            • Learn the latest in Google technologies and open-source tools<br>
+                            • Network with developers and industry experts<br>
+                            • Get hands-on experience through workshops<br>
+                            • Discover innovative solutions and best practices<br>
+                            • Build lasting connections with the developer community
+                        </p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>📊 DevFest 2024 by the Numbers</h3>
+                    <p>
+                        The DevFest 2024 edition was one of the largest community tech conferences globally, with:<br>
+                        • Over 800,000 developers participating worldwide<br>
+                        • 550+ DevFest events organized globally<br>
+                        • More than 100 countries hosting local events<br>
+                        • Thousands of sessions covering AI, Web, Android, Cloud, and more
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🌍</div>
+                    <h3>DevFest's Global Impact</h3>
+                    <p>
+                        DevFest brings together developers from all backgrounds, skill levels, and industries. It's a 
+                        celebration of diversity, innovation, and the power of community. Whether you're a student, a 
+                        seasoned professional, or someone exploring tech, DevFest has something for everyone.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        The impact extends beyond the events themselves – many DevFest attendees go on to become speakers, 
+                        organizers, open-source contributors, and tech leaders in their communities. It's about building 
+                        the next generation of developers and innovators.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chrome DevTools MCP Page -->
+    <div id="page-mcp" class="page">
+        <div class="content-section" style="padding-top: 120px;">
+            <div class="content-container">
+                <div class="section-header">
+                    <h2>Chrome DevTools MCP Server</h2>
+                    <p>Integrating browser automation with AI through Model Context Protocol</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🔌</div>
+                    <h3>What is Chrome DevTools MCP Server?</h3>
+                    <p>
+                        Chrome DevTools MCP Server is an integration that connects Chrome browser's powerful debugging 
+                        and automation capabilities with the Model Context Protocol (MCP). This enables AI assistants 
+                        to interact with web browsers programmatically, automating tasks, extracting information, and 
+                        performing complex web interactions.
+                    </p>
+                </div>
+
+                <div class="content-grid">
+                    <div class="info-card">
+                        <div class="info-icon">🌐</div>
+                        <h3>Browser Automation</h3>
+                        <p>Programmatically control Chrome browser actions including navigation, clicks, form filling, 
+                        and element interaction. Perfect for automated testing and web scraping tasks.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📸</div>
+                        <h3>Page Snapshots</h3>
+                        <p>Capture screenshots and snapshots of web pages with full accessibility information. Extract 
+                        page structure and content for analysis and documentation.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🔍</div>
+                        <h3>Network Monitoring</h3>
+                        <p>Monitor network requests in real-time, analyze API calls, track performance metrics, and 
+                        debug network-related issues with comprehensive request tracking.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">💬</div>
+                        <h3>Console Integration</h3>
+                        <p>Access browser console messages, execute JavaScript, debug code, and interact with web 
+                        applications through the console interface.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">⚡</div>
+                        <h3>Performance Analysis</h3>
+                        <p>Measure web performance, analyze load times, identify bottlenecks, and optimize applications 
+                        for better user experience.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🤖</div>
+                        <h3>AI-Powered Testing</h3>
+                        <p>Leverage AI to create intelligent test scenarios, analyze user flows, and generate automated 
+                        testing strategies for web applications.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>🎯 Key Capabilities</h3>
+                    <p>
+                        The Chrome DevTools MCP Server provides over 100+ tools for comprehensive browser control:<br><br>
+                        • <strong>Navigation:</strong> Load pages, go back/forward, handle dialogs<br>
+                        • <strong>Interaction:</strong> Click, hover, fill forms, drag and drop<br>
+                        • <strong>Inspection:</strong> Snapshots, screenshots, element analysis<br>
+                        • <strong>Monitoring:</strong> Network requests, console messages, performance metrics<br>
+                        • <strong>Automation:</strong> Execute scripts, test user flows, debug issues<br>
+                        • <strong>Analysis:</strong> Performance insights, accessibility checks, responsive testing
+                    </p>
+                </div>
+
+                <div class="two-column">
+                    <div class="info-card">
+                        <div class="info-icon">🔧</div>
+                        <h3>Use Cases</h3>
+                        <p>
+                            • Automated testing and quality assurance<br>
+                            • Web scraping and data extraction<br>
+                            • Performance monitoring and optimization<br>
+                            • Accessibility testing and audits<br>
+                            • Cross-browser compatibility testing<br>
+                            • User experience analysis
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">💡</div>
+                        <h3>Benefits</h3>
+                        <p>
+                            • Time-saving automation<br>
+                            • Consistent testing results<br>
+                            • Comprehensive debugging<br>
+                            • Real-time insights<br>
+                            • AI-powered analysis<br>
+                            • Developer productivity boost
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🎓</div>
+                    <h3>Workshop Learning</h3>
+                    <p>
+                        During the DevFest Chrome DevTools MCP Server workshop, I'm learning how to effectively integrate 
+                        browser automation with AI assistants. The workshop covers practical examples, best practices, and 
+                        real-world scenarios for leveraging these powerful tools in development workflows.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        Key takeaways include understanding the Model Context Protocol, setting up Chrome DevTools MCP Server, 
+                        and implementing automation strategies that enhance productivity and enable more sophisticated 
+                        development practices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Me Page -->
+    <div id="page-about" class="page">
+        <div class="content-section" style="padding-top: 120px;">
+            <div class="content-container">
+                <div class="section-header">
+                    <h2>About Me</h2>
+                    <p>Discovering the future of development at DevFest 2025</p>
+                </div>
+
+                <div class="about-section">
+                    <h3>👋 Hello, I'm a DevFest Enthusiast!</h3>
+                    <p>
+                        I'm passionate about technology, continuous learning, and the developer community. Attending 
+                        Google DevFest 2025 is an incredible opportunity to grow my skills and connect with like-minded 
+                        developers from around the world.
+                    </p>
+                    <p style="margin-top: 20px;">
+                        I'm particularly excited about the Chrome DevTools MCP Server workshop, as I believe browser 
+                        automation and AI integration will play a crucial role in the future of web development. The 
+                        ability to programmatically control browsers through MCP opens up endless possibilities for testing, 
+                        automation, and development workflows.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Web Development</span>
+                        <span class="tech-tag">Browser Automation</span>
+                        <span class="tech-tag">AI Integration</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">DevTools</span>
+                        <span class="tech-tag">MCP</span>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="info-card">
+                        <div class="info-icon">🎯</div>
+                        <h3>My Goals</h3>
+                        <p>
+                            • Master Chrome DevTools MCP integration<br>
+                            • Build automation workflows<br>
+                            • Contribute to open-source projects<br>
+                            • Share knowledge with the community<br>
+                            • Stay updated with latest technologies
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">💡</div>
+                        <h3>What I'm Learning</h3>
+                        <p>
+                            • Browser automation best practices<br>
+                            • Model Context Protocol (MCP)<br>
+                            • AI-powered development tools<br>
+                            • Performance optimization<br>
+                            • Debugging strategies
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🚀</div>
+                    <h3>Why I Love DevFest</h3>
+                    <p>
+                        DevFest represents everything I value in the tech community – collaboration, innovation, and 
+                        continuous learning. It's an opportunity to hear from industry experts, participate in hands-on 
+                        workshops, and connect with developers who share a passion for creating amazing things.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        The Chrome DevTools MCP Server workshop is particularly exciting because it combines cutting-edge 
+                        technology with practical application. I'm looking forward to applying these skills in my future 
+                        projects and contributing to the growing ecosystem of AI-powered development tools.
+                    </p>
+                </div>
+
+                <div class="stats">
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <h3>🎓</h3>
+                            <p>Always Learning</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>🤝</h3>
+                            <p>Community First</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>💻</h3>
+                            <p>Building the Future</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>🚀</h3>
+                            <p>Innovation Driven</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            const selectedPage = document.getElementById(`page-${pageId}`);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+        }
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.remove('active');
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobile-menu');
+            const toggle = document.querySelector('.menu-toggle');
+            
+            if (menu && toggle && !menu.contains(event.target) && !toggle.contains(event.target)) {
+                menu.classList.remove('active');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add parallax effect on scroll for hero
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = Math.max(0, 1 - scrolled / 600);
+            }
+        });
+
+        console.log('🎉 DevFest 2025 - Chrome DevTools MCP Workshop!');
+        console.log('🌐 Multi-page navigation ready');
+        console.log('⚡ Powered by Model Context Protocol');
+    </script>
+</body>
+</html>
